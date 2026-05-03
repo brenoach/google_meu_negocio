@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breno · Desenvolvimento & Presença Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #080a09;
+  --white: #f2f0ea;
+  --green: #1a5c3a;
+  --green-mid: #2d7a52;
+  --green-light: #4caf7d;
+  --green-pale: #d4ede1;
+  --sand: #e8e3d5;
+  --warm: #c8b99a;
+  --text-dim: #6b7068;
+  --fs-display: clamp(3.2rem, 8vw, 7rem);
+  --fs-h2: clamp(1.8rem, 3.5vw, 2.8rem);
+  --fs-h3: 1.15rem;
+  --fs-body: 0.95rem;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: var(--fs-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--green-light);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s var(--ease), height 0.2s var(--ease), background 0.2s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(76, 175, 125, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: all 0.12s var(--ease);
+}
+
+body:has(a:hover) .cursor,
+body:has(button:hover) .cursor { width: 18px; height: 18px; }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  mix-blend-mode: normal;
+}
+
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(8,10,9,0.9) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-logo span { color: var(--green-light); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-links a {
+  color: var(--warm);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  position: relative;
+  z-index: 1;
+  background: var(--green);
+  color: var(--white) !important;
+  padding: 0.55rem 1.4rem !important;
+  border-radius: 100px;
+  transition: background 0.2s !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.nav-cta:hover { background: var(--green-mid) !important; }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 4rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* animated grid background */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(76,175,125,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76,175,125,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridShift 20s linear infinite;
+}
+
+@keyframes gridShift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(60px); }
+}
+
+.hero-glow {
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(26,92,58,0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glowPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% { transform: scale(1) translateY(0); opacity: 0.7; }
+  100% { transform: scale(1.1) translateY(-30px); opacity: 1; }
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s var(--ease) both;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--green-light);
+}
+
+.hero-eyebrow span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-light);
+}
+
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-size: var(--fs-display);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  max-width: 900px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.8s var(--ease) 0.1s both;
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--green-light);
+}
+
+.hero-sub-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+  gap: 2rem;
+  animation: fadeUp 0.8s var(--ease) 0.25s both;
+}
+
+.hero-desc {
+  max-width: 420px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: var(--green-light);
+  color: var(--black);
+  padding: 0.9rem 2rem;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s var(--ease);
+  display: inline-block;
+}
+
+.btn-primary:hover { background: #5dcc96; transform: scale(1.03); }
+
+.btn-outline {
+  color: var(--white);
+  padding: 0.9rem 2rem;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 100px;
+  cursor: none;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+  display: inline-block;
+}
+
+.btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+
+/* SCROLL INDICATOR */
+.scroll-line {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.4;
+  animation: fadeUp 1s var(--ease) 0.5s both;
+}
+
+.scroll-line span {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  color: var(--warm);
+}
+
+.scroll-dot {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--warm), transparent);
+  animation: scrollAnim 2s ease-in-out infinite;
+}
+
+@keyframes scrollAnim {
+  0%, 100% { transform: scaleY(1); opacity: 0.4; }
+  50% { transform: scaleY(0.5); opacity: 0.8; }
+}
+
+/* MARQUEE */
+.marquee-section {
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 1rem 0;
+  background: rgba(26,92,58,0.08);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 3rem;
+  animation: marquee 18s linear infinite;
+  width: max-content;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.marquee-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--green-light);
+  flex-shrink: 0;
+}
+
+/* SECTIONS */
+section {
+  padding: 7rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 2rem; height: 1px;
+  background: var(--green-light);
+}
+
+.section-label span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green-light);
+}
+
+.section-heading {
+  font-family: 'Fraunces', serif;
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--green-light);
+}
+
+/* SERVICES */
+#services { padding-top: 5rem; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.07);
+  margin-top: 3rem;
+}
+
+.service-card {
+  background: var(--black);
+  padding: 2.5rem 2rem;
+  position: relative;
+  transition: background 0.3s;
+  overflow: hidden;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--green-light);
+  transition: width 0.4s var(--ease);
+}
+
+.service-card:hover { background: rgba(26,92,58,0.12); }
+.service-card:hover::after { width: 100%; }
+
+.service-num {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(76,175,125,0.1);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+
+.service-card:hover .service-num { color: rgba(76,175,125,0.25); }
+
+.service-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.service-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.service-desc {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(76,175,125,0.25);
+  color: var(--green-light);
+}
+
+/* HOW IT WORKS */
+#how {
+  background: rgba(255,255,255,0.02);
+  border-radius: 2px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  max-width: 100%;
+  padding: 6rem 4rem;
+}
+
+#how > div {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+
+.step {
+  position: relative;
+}
+
+.step-num {
+  font-family: 'Fraunces', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(76,175,125,0.12);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.step-title {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
+
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+
+/* NICHES */
+.niches-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 3rem;
+}
+
+.niche-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  cursor: default;
+  transition: padding-left 0.3s var(--ease);
+}
+
+.niche-item:hover { padding-left: 1rem; }
+
+.niche-emoji { font-size: 1.4rem; flex-shrink: 0; width: 2rem; text-align: center; }
+
+.niche-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  flex: 1;
+}
+
+.niche-desc { font-size: 0.85rem; color: var(--text-dim); max-width: 350px; }
+
+.niche-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background: rgba(76,175,125,0.1);
+  color: var(--green-light);
+  flex-shrink: 0;
+}
+
+/* TESTIMONIALS */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.testi-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 2rem;
+  border-radius: 4px;
+  position: relative;
+}
+
+.testi-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 3rem;
+  color: var(--green-light);
+  line-height: 1;
+  opacity: 0.4;
+  margin-bottom: 0.5rem;
+}
+
+.testi-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  font-style: italic;
+}
+
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testi-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+.testi-info strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.testi-info span { font-size: 0.78rem; color: var(--text-dim); }
+
+/* PRICING */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.price-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 2.5rem 2rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.02);
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.price-card:hover { border-color: rgba(76,175,125,0.3); transform: translateY(-4px); }
+
+.price-card.featured {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.price-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green-light);
+  color: var(--black);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 12px;
+  border-radius: 100px;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 0.75rem;
+}
+
+.price-card.featured .price-label { color: rgba(255,255,255,0.7); }
+
+.price-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.price-value {
+  font-family: 'Fraunces', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.price-value small {
+  font-size: 1rem;
+  font-weight: 400;
+  font-family: 'Instrument Sans', sans-serif;
+  color: var(--text-dim);
+}
+
+.price-card.featured .price-value small { color: rgba(255,255,255,0.6); }
+
+.price-freq {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-bottom: 1.5rem;
+}
+
+.price-card.featured .price-freq { color: rgba(255,255,255,0.6); }
+
+.price-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.price-list li {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.price-card.featured .price-list li { color: rgba(255,255,255,0.8); }
+
+.price-list li::before {
+  content: '✓';
+  color: var(--green-light);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.price-card.featured .price-list li::before { color: var(--white); }
+
+.price-btn {
+  width: 100%;
+  padding: 0.85rem;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 100px;
+  cursor: none;
+  border: 1px solid rgba(76,175,125,0.3);
+  background: transparent;
+  color: var(--green-light);
+  transition: all 0.2s;
+}
+
+.price-btn:hover { background: rgba(76,175,125,0.1); border-color: var(--green-light); }
+
+.price-card.featured .price-btn {
+  background: var(--white);
+  color: var(--green);
+  border-color: transparent;
+}
+
+.price-card.featured .price-btn:hover { background: var(--green-pale); }
+
+/* CTA */
+#cta {
+  max-width: 100%;
+  padding: 6rem 4rem;
+  background: linear-gradient(135deg, rgba(26,92,58,0.3) 0%, rgba(8,10,9,0) 60%);
+  border-top: 1px solid rgba(76,175,125,0.15);
+  text-align: center;
+}
+
+#cta > div { max-width: 700px; margin: 0 auto; }
+
+.cta-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.cta-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--green-light);
+}
+
+.cta-sub {
+  color: var(--text-dim);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* FOOTER */
+footer {
+  padding: 3rem 4rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+}
+
+.footer-logo span { color: var(--green-light); }
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.footer-copy { font-size: 0.8rem; color: var(--text-dim); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1.25rem 2rem; }
+  .nav-links { display: none; }
+  #hero { padding: 0 2rem 4rem; }
+  section { padding: 5rem 2rem; }
+  #how { padding: 5rem 2rem; }
+  #cta { padding: 5rem 2rem; }
+  footer { padding: 2.5rem 2rem; flex-direction: column; gap: 1.5rem; text-align: center; }
+  .services-grid { grid-template-columns: 1fr; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .hero-sub-row { flex-direction: column; align-items: flex-start; }
+  .niche-desc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Breno<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#how">Como funciona</a></li>
+    <li><a href="#niches">Nichos</a></li>
+    <li><a href="#pricing">Planos</a></li>
+    <li><a href="#cta" class="nav-cta">Falar no WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-eyebrow">
+    <span>Desenvolvimento · Presença Digital · Vídeo</span>
+  </div>
+
+  <h1 class="hero-title">
+    Seu negócio<br>
+    <em>visível</em> e<br>
+    profissional.
+  </h1>
+
+  <div class="hero-sub-row">
+    <p class="hero-desc">
+      Sites, sistemas e Google Meu Negócio para profissionais liberais que querem crescer com tecnologia — sem complicação e sem enrolação.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Quero um orçamento</a>
+      <a href="#services" class="btn-outline">Ver serviços</a>
+    </div>
+  </div>
+
+  <div class="scroll-line">
+    <div class="scroll-dot"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>Sites Profissionais</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Google Meu Negócio</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Sistemas Web</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Edição de Vídeo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Automação WhatsApp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Reels & Conteúdo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SEO Local</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Manutenção Mensal</div>
+    <!-- duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span>Sites Profissionais</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Google Meu Negócio</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Sistemas Web</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Edição de Vídeo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Automação WhatsApp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Reels & Conteúdo</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>SEO Local</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Manutenção Mensal</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal"><span>O que eu faço</span></div>
+  <h2 class="section-heading reveal">Serviços que <em>entregam</em><br>resultado real.</h2>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <span class="service-icon">🌐</span>
+      <div class="service-title">Sites Profissionais</div>
+      <p class="service-desc">Site rápido, bonito e otimizado para aparecer no Google. Feito sob medida para sua área de atuação, com formulário de contato e botão WhatsApp.</p>
+      <div class="service-tags">
+        <span class="stag">PHP</span>
+        <span class="stag">HTML/CSS</span>
+        <span class="stag">SEO</span>
+        <span class="stag">Mobile</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <span class="service-icon">📍</span>
+      <div class="service-title">Google Meu Negócio</div>
+      <p class="service-desc">Configuração completa e gestão mensal do seu perfil no Google. Posts, fotos, respostas a avaliações e relatório de visualizações e cliques.</p>
+      <div class="service-tags">
+        <span class="stag">SEO Local</span>
+        <span class="stag">Gestão</span>
+        <span class="stag">Relatórios</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <span class="service-icon">🎬</span>
+      <div class="service-title">Edição de Vídeo</div>
+      <p class="service-desc">Reels para Instagram, vídeos institucionais e apresentações. Cortes dinâmicos, legendas, trilha e identidade visual. Conteúdo que converte seguidores em clientes.</p>
+      <div class="service-tags">
+        <span class="stag">Reels</span>
+        <span class="stag">Institucional</span>
+        <span class="stag">Legendas</span>
+        <span class="stag">Motion</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <span class="service-icon">⚙️</span>
+      <div class="service-title">Sistemas Web</div>
+      <p class="service-desc">Agendamento online, cadastro de clientes, prontuários, área do paciente. Sistemas feitos em PHP + MySQL, sem mensalidade de plataforma.</p>
+      <div class="service-tags">
+        <span class="stag">PHP</span>
+        <span class="stag">MySQL</span>
+        <span class="stag">Painel</span>
+        <span class="stag">Login</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <span class="service-icon">🤖</span>
+      <div class="service-title">Automação & IA</div>
+      <p class="service-desc">Respostas automáticas no WhatsApp, agendamentos via bot, notificações e integrações entre sistemas. Tecnologia que trabalha por você 24h.</p>
+      <div class="service-tags">
+        <span class="stag">N8n</span>
+        <span class="stag">WhatsApp</span>
+        <span class="stag">IA</span>
+        <span class="stag">API</span>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <span class="service-icon">🔧</span>
+      <div class="service-title">Manutenção & Hospedagem</div>
+      <p class="service-desc">Seu site seguro, rápido e sempre no ar. Inclui backup, SSL, atualizações e suporte técnico por WhatsApp. Você foca no seu trabalho, eu cuido da tecnologia.</p>
+      <div class="service-tags">
+        <span class="stag">Backup</span>
+        <span class="stag">SSL</span>
+        <span class="stag">Suporte</span>
+        <span class="stag">Uptime</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<div id="how">
+  <div>
+    <div class="section-label reveal"><span>Processo</span></div>
+    <h2 class="section-heading reveal">Simples, rápido<br>e <em>sem complicação.</em></h2>
+
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Conversa inicial</div>
+        <p class="step-desc">Me conta sobre o seu negócio pelo WhatsApp. Sem formulários longos. Em 15 minutos já tenho o que preciso para fazer a proposta.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Proposta personalizada</div>
+        <p class="step-desc">Envio um orçamento claro e detalhado, com prazo de entrega definido. Sem letras miúdas ou cobranças surpresa.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Desenvolvimento</div>
+        <p class="step-desc">Inicio o projeto e te mostro o progresso. Você acompanha e aprova cada etapa antes da entrega final.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Entrega & Suporte</div>
+        <p class="step-desc">Publico, configuro tudo e te ensino a usar. Suporte contínuo via WhatsApp para qualquer dúvida.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NICHES -->
+<section id="niches">
+  <div class="section-label reveal"><span>Para quem</span></div>
+  <h2 class="section-heading reveal">Especialista em <em>profissionais</em><br>que precisam crescer.</h2>
+
+  <div class="niches-row">
+    <div class="niche-item reveal">
+      <span class="niche-emoji">🦷</span>
+      <span class="niche-name">Dentistas & Clínicas</span>
+      <span class="niche-desc">Site + agendamento + GMN + vídeos institucionais</span>
+      <span class="niche-tag">Alta demanda</span>
+    </div>
+    <div class="niche-item reveal">
+      <span class="niche-emoji">⚖️</span>
+      <span class="niche-name">Advogados & Escritórios</span>
+      <span class="niche-desc">Site de autoridade + SEO local + presença Google</span>
+      <span class="niche-tag">Alto ticket</span>
+    </div>
+    <div class="niche-item reveal">
+      <span class="niche-emoji">🧠</span>
+      <span class="niche-name">Psicólogos & Terapeutas</span>
+      <span class="niche-desc">Agendamento online + área do paciente + reels de conteúdo</span>
+      <span class="niche-tag">Recorrente</span>
+    </div>
+    <div class="niche-item reveal">
+      <span class="niche-emoji">🏋️</span>
+      <span class="niche-name">Personal Trainers</span>
+      <span class="niche-desc">Landing page + reels de treino + GMN configurado</span>
+      <span class="niche-tag">Volume</span>
+    </div>
+    <div class="niche-item reveal">
+      <span class="niche-emoji">📊</span>
+      <span class="niche-name">Contadores & Consultores</span>
+      <span class="niche-desc">Site profissional + autoridade digital + conteúdo em vídeo</span>
+      <span class="niche-tag">Indicação</span>
+    </div>
+    <div class="niche-item reveal">
+      <span class="niche-emoji">🏥</span>
+      <span class="niche-name">Médicos & Especialistas</span>
+      <span class="niche-desc">Sistema de agendamento + site clínico + GMN otimizado</span>
+      <span class="niche-tag">Sistema</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); max-width: 100%; padding: 6rem 4rem;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label reveal"><span>Planos</span></div>
+    <h2 class="section-heading reveal">Invista no seu<br><em>crescimento</em> digital.</h2>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-label">Entrada</div>
+        <div class="price-name">Site Vitrine</div>
+        <div class="price-value">R$ 900 <small>+ hospedagem</small></div>
+        <div class="price-freq">pagamento único · entrega em 7 dias</div>
+        <ul class="price-list">
+          <li>Site de até 5 páginas</li>
+          <li>Design exclusivo e responsivo</li>
+          <li>Formulário de contato</li>
+          <li>Botão WhatsApp</li>
+          <li>SEO básico configurado</li>
+          <li>Domínio e hospedagem por sua conta</li>
+        </ul>
+        <button class="price-btn" onclick="window.open('https://wa.me/5519996824805?text=Olá, quero o plano Site Vitrine!')">Solicitar orçamento</button>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="price-badge">Mais escolhido</div>
+        <div class="price-label">Recorrente</div>
+        <div class="price-name">Presença Total</div>
+        <div class="price-value">R$ 650 <small>/ mês</small></div>
+        <div class="price-freq">inclui site + Google + suporte mensal</div>
+        <ul class="price-list">
+          <li>Site profissional completo</li>
+          <li>Google Meu Negócio gerenciado</li>
+          <li>4 posts no GMN por mês</li>
+          <li>Respostas a avaliações</li>
+          <li>Relatório mensal de resultados</li>
+          <li>Suporte WhatsApp prioritário</li>
+          <li>2 vídeos/mês para Reels</li>
+        </ul>
+        <button class="price-btn" onclick="window.open('https://wa.me/5519996824805?text=Quero o plano Presença Total!')">Quero esse plano</button>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="price-label">Sistema</div>
+        <div class="price-name">Sob Medida</div>
+        <div class="price-value">R$ 3.500 <small>+</small></div>
+        <div class="price-freq">sob consulta · prazo definido por projeto</div>
+        <ul class="price-list">
+          <li>Sistema web personalizado</li>
+          <li>Login e perfis por tipo de usuário</li>
+          <li>Agendamento e cadastro</li>
+          <li>Relatórios e painel admin</li>
+          <li>Integração com WhatsApp</li>
+          <li>Treinamento e documentação</li>
+          <li>Suporte pós-entrega 60 dias</li>
+        </ul>
+        <button class="price-btn" onclick="window.open('https://wa.me/5519996824805?text=Preciso de um sistema sob medida!')">Falar sobre o projeto</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta">
+  <div>
+    <div class="section-label reveal" style="justify-content: center;"><span>Vamos conversar</span></div>
+    <h2 class="cta-title reveal">Pronto para ter<br>uma presença <em>que impressiona?</em></h2>
+    <p class="cta-sub reveal">Me chama no WhatsApp. Respondo rápido, sem enrolação. Em 15 minutos você já tem um diagnóstico gratuito do seu negócio online.</p>
+    <div class="cta-actions reveal">
+      <a href="https://wa.me/5519996824805?text=Olá! Quero um diagnóstico gratuito do meu negócio online." class="btn-primary" style="font-size: 1rem; padding: 1rem 2.5rem;">
+        💬 Falar no WhatsApp
+      </a>
+      <a href="mailto:brenoach@gmail.com" class="btn-outline" style="font-size: 1rem; padding: 1rem 2.5rem;">
+        Enviar e-mail
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Breno<span>.</span></a>
+  <ul class="footer-links">
+    <li><a href="#services">Serviços</a></li>
+    <li><a href="#pricing">Planos</a></li>
+    <li><a href="#cta">Contato</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 · Desenvolvido por Breno</span>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      cursorRing.style.left = e.clientX + 'px';
+      cursorRing.style.top = e.clientY + 'px';
+    }, 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 4) * 0.08 + 's';
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
